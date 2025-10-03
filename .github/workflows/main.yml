@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Two-Option Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f9;
+            margin: 0;
+        }
+        .container {
+            width: 90%;
+            max-width: 800px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .toggle-buttons button {
+            padding: 10px 20px;
+            margin: 0 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        .toggle-buttons .active {
+            background-color: #007bff;
+            color: white;
+        }
+        .toggle-buttons .inactive {
+            background-color: #e9ecef;
+            color: #495057;
+        }
+        .login-form {
+            margin-top: 20px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            text-align: left;
+        }
+        .login-form h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .login-form label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .login-form input[type="text"],
+        .login-form input[type="password"] {
+            width: calc(100% - 22px);
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+        }
+        .login-form button[type="submit"] {
+            width: 100%;
+            padding: 10px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: background-color 0.3s;
+        }
+        .login-form button[type="submit"]:hover {
+            background-color: #218838;
+        }
+        .admin-features {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            border-radius: 5px;
+            text-align: center;
+            display: none; /* Initially hidden */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Two-Option Login System</h1>
+
+        <div class="toggle-buttons">
+            <button id="userBtn" class="active" onclick="toggleMode('user')">User Login</button>
+            <button id="adminBtn" class="inactive" onclick="toggleMode('admin')">Admin Login</button>
+        </div>
+
+        <div class="login-form">
+            <h2 id="loginTitle">User Login</h2>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <label for="username">ID:</label>
+                <input type="text" id="username" name="username" required>
+
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+
+                <button type="submit">Log In</button>
+            </form>
+
+            <div id="adminFeatures" class="admin-features">
+                <h3>Admin Dashboard</h3>
+                <p>Welcome, Admin! This is the feature section.</p>
+                <p>Total Active Devices: <strong id="deviceCount">Loading... (Needs Server)</strong></p> 
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // --- UPDATED DUMMY CREDENTIALS (FOR DEMO PURPOSES ONLY - NEVER STORE REAL CREDENTIALS IN CLIENT-SIDE JS) ---
+        // User: id= Sarwan, password= Babar Azam
+        const USER_CREDENTIALS = { username: 'Sarwan', password: 'Babar Azam' };
+        // Admin: id= Babar Azam, Password= Bobize
+        const ADMIN_CREDENTIALS = { username: 'Babar Azam', password: 'Bobize' };
+        // --- Current Login Mode ---
+        let currentMode = 'user'; 
+
+        /**
+         * Toggles the login form between 'user' and 'admin' mode.
+         */
+        function toggleMode(mode) {
+            currentMode = mode;
+            const title = document.getElementById('loginTitle');
+            const userBtn = document.getElementById('userBtn');
+            const adminBtn = document.getElementById('adminBtn');
+            const adminFeatures = document.getElementById('adminFeatures');
+
+            if (mode === 'user') {
+                title.textContent = 'User Login';
+                userBtn.classList.add('active');
+                userBtn.classList.remove('inactive');
+                adminBtn.classList.add('inactive');
+                adminBtn.classList.remove('active');
+                adminFeatures.style.display = 'none'; // Hide admin features
+            } else { // mode === 'admin'
+                title.textContent = 'Admin Login';
+                adminBtn.classList.add('active');
+                adminBtn.classList.remove('inactive');
+                userBtn.classList.add('inactive');
+                userBtn.classList.remove('active');
+                adminFeatures.style.display = 'none'; // Keep hidden until successful login
+            }
+            // Clear fields when toggling
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        }
+
+        /**
+         * Handles the login attempt.
+         */
+        function handleLogin(event) {
+            event.preventDefault(); // Stop the form from submitting normally (reloading the page)
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const adminFeatures = document.getElementById('adminFeatures');
+
+            // Reset visibility
+            adminFeatures.style.display = 'none';
+
+            if (currentMode === 'user') {
+                if (username === USER_CREDENTIALS.username && password === USER_CREDENTIALS.password) {
+                    alert('User Login Successful! Welcome, ' + username);
+                    // In a real app, redirect to the user dashboard
+                } else {
+                    alert('User Login Failed. Invalid ID or password.');
+                }
+            } else { // currentMode === 'admin'
+                if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+                    alert('Admin Login Successful! Loading Admin Dashboard.');
+                    
+                    // --- ADMIN FEATURE IMPLEMENTATION ---
+                    adminFeatures.style.display = 'block';
+                    
+                    // The following line SIMULATES the server-side action (device count)
+                    simulateDeviceCountFetch();
+
+                } else {
+                    alert('Admin Login Failed. Invalid Admin ID or password.');
+                }
+            }
+        }
+        
+        /**
+         * Placeholder function to simulate fetching device count from a server.
+         */
+        function simulateDeviceCountFetch() {
+            const deviceCountElement = document.getElementById('deviceCount');
+            // Simulate a delay for server response
+            deviceCountElement.textContent = 'Fetching...';
+            setTimeout(() => {
+                // *** This is a hardcoded, fake number for demonstration. ***
+                const fakeDeviceCount = Math.floor(Math.random() * 20) + 1; // Random number between 1 and 20
+                deviceCountElement.textContent = fakeDeviceCount;
+            }, 1000); // 1 second delay
+        }
+
+        // Initialize to User mode on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            toggleMode('user');
+        });
+    </script>
+
+</body>
+</html>
